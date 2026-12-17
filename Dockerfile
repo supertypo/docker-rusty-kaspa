@@ -2,7 +2,9 @@
 # builder image
 ##
 ARG RUST_VERSION
-FROM rust:${RUST_VERSION}-alpine AS builder
+# Pin the Alpine version: the floating `-alpine` tag now tracks Alpine 3.23,
+# which dropped clang15-dev. 3.22 still carries it, and upstream builds with clang 15.
+FROM rust:${RUST_VERSION}-alpine3.22 AS builder
 
 RUN apk --no-cache add \
   musl-dev \
